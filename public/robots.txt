@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://nolimit.agency/sitemap.xml
+Sitemap: https://nolimit-agency.vercel.app/sitemap.xml
