@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(appUrl()),
     title: { default: title, template: `%s | ${s.name}` },
     description: `${s.tagline} Réservez votre rendez-vous en ligne en moins d'une minute.`,
-    openGraph: { title, description: s.tagline, locale: "fr_FR", type: "website", images: ["/photos/hero.jpg"] },
+    openGraph: { title, description: s.tagline, locale: "fr_FR", type: "website", images: s.hero_url ? [s.hero_url] : undefined },
   };
 }
 

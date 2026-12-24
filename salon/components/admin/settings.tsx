@@ -9,7 +9,7 @@ import type { OpeningHour, Salon } from "@/lib/types";
 import { PageTitle, PhotoInput, useAction } from "./common";
 
 type Form = Omit<Salon, "id" | "timezone"> & { hours: OpeningHour[] };
-const KEYS = ["name", "logo_url", "tagline", "about", "address", "postal_code", "city", "phone", "email", "instagram", "buffer_min", "lead_min", "max_days", "slot_step", "cancel_hours", "cancel_policy", "reminder_hours", "auto_confirm", "hours"] as const;
+const KEYS = ["name", "logo_url", "hero_url", "about_url", "tagline", "about", "address", "postal_code", "city", "phone", "email", "instagram", "buffer_min", "lead_min", "max_days", "slot_step", "cancel_hours", "cancel_policy", "reminder_hours", "auto_confirm", "hours"] as const;
 const hoursText = (h: number) => h === 0 ? "À tout moment" : h % 24 === 0 ? (h === 24 ? "24 heures avant" : `${h / 24} jours avant`) : h === 1 ? "1 heure avant" : `${h} heures avant`;
 const leadText = (m: number) => m === 0 ? "Aucun délai" : m < 60 ? `${m} minutes` : m < 1440 ? `${m / 60} heure${m > 60 ? "s" : ""}` : `${m / 1440} jour${m > 1440 ? "s" : ""}`;
 
@@ -34,6 +34,8 @@ export function SettingsForm({ initial }: { initial: Form }) {
           <Input label="Nom du salon" maxLength={60} {...text("name")} />
           <Input label="Instagram" maxLength={60} placeholder="nom_du_compte" {...text("instagram")} />
           <div className="sm:col-span-2"><PhotoInput label="Logo" contain value={f.logo_url} onChange={(logo_url) => setF((x) => ({ ...x, logo_url }))} /><p className="mt-2 text-sm text-ash">PNG transparent conseillé. Sans logo, le nom du salon s'affiche en toutes lettres.</p></div>
+          <div><PhotoInput label="Grande photo d'accueil" value={f.hero_url} onChange={(hero_url) => setF((x) => ({ ...x, hero_url }))} /><p className="mt-2 text-sm text-ash">En largeur, sujet plutôt à droite. Sans photo, une illustration s'affiche.</p></div>
+          <div><PhotoInput label="Photo de présentation" value={f.about_url} onChange={(about_url) => setF((x) => ({ ...x, about_url }))} /><p className="mt-2 text-sm text-ash">En hauteur, par exemple l'intérieur du salon.</p></div>
           <Input label="Phrase d'accueil" wrap="sm:col-span-2" maxLength={160} {...text("tagline")} />
           <Textarea label="Présentation" wrap="sm:col-span-2" rows={5} maxLength={1200} {...text("about")} />
         </Section>

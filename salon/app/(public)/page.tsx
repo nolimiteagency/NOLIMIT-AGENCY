@@ -41,7 +41,7 @@ export default async function Home() {
       <SiteHeader salon={salon} overlay />
       <main>
         <section className="relative bg-black text-white lg:h-[max(44rem,100svh)]">
-          <Photo src="/photos/hero.jpg" alt="Une coiffeuse coupe un carré brun aux ciseaux" priority position="78% 40%" className="h-[max(34rem,82svh)] !bg-coal lg:absolute lg:inset-0 lg:h-full" />
+          <Photo src={salon.hero_url ?? "/photos/hero.svg"} alt="" priority position="78% 40%" className="h-[max(34rem,82svh)] !bg-coal lg:absolute lg:inset-0 lg:h-full" />
           <div className="absolute inset-x-0 top-0 h-[max(34rem,82svh)] bg-linear-to-t from-black/75 via-black/15 to-black/40 lg:h-full lg:bg-linear-to-r lg:from-black/70 lg:via-black/20 lg:to-black/10" />
           <div className="absolute inset-x-0 top-0 flex h-[max(34rem,82svh)] flex-col justify-end px-5 pb-10 md:px-10 lg:h-full lg:pb-14">
             <div className="mx-auto w-full max-w-[83rem]">
@@ -75,7 +75,7 @@ export default async function Home() {
               <h2 className="sr-only">Le salon</h2>
               <p className="font-display text-[clamp(1.6rem,2.7vw,2.5rem)] leading-[1.3]">{salon.about}</p>
             </div>
-            <Photo src="/photos/salon.jpg" alt="L'intérieur du salon, fauteuils noirs face aux miroirs" sizes="(min-width: 64rem) 42vw, 100vw" className="aspect-[4/5]" />
+            <Photo src={salon.about_url ?? "/photos/salon.svg"} alt="L'intérieur du salon" sizes="(min-width: 64rem) 42vw, 100vw" className="aspect-[4/5]" />
           </section>
         )}
 

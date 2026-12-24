@@ -23,7 +23,7 @@ export default async function Page() {
         </div>
         <p className="text-sm text-ash">Accès réservé à l'équipe du salon.</p>
       </div>
-      <Photo src="/photos/salon.jpg" alt="" className="hidden lg:block" sizes="55vw" />
+      <Photo src="/photos/salon.svg" alt="" className="hidden lg:block" sizes="55vw" />
     </main>
   );
 }

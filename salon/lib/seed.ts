@@ -48,9 +48,9 @@ const REVIEWS = [
   ["Antoine R.", "Salon calme, pas de musique à fond. J'y emmène maintenant mon père.", 4],
 ] as const;
 const GALLERY = [
-  ["/photos/galerie-1.jpg", "Carré brun lisse vu de profil"], ["/photos/balayage.jpg", "Balayage miel sur cheveux longs"],
-  ["/photos/galerie-2.jpg", "Cheveux bouclés naturels, volume travaillé"], ["/photos/courte.jpg", "Coupe courte texturée aux ciseaux"],
-  ["/photos/galerie-3.jpg", "Chignon bas"],
+  ["/photos/galerie-1.svg", "Carré brun lisse, ligne nette"], ["/photos/balayage.svg", "Balayage miel sur cheveux longs"],
+  ["/photos/galerie-2.svg", "Cheveux bouclés naturels, volume travaillé"], ["/photos/courte.svg", "Coupe courte texturée aux ciseaux"],
+  ["/photos/galerie-3.svg", "Chignon bas"],
 ];
 
 export async function createAdmin(q: Q, salonId: string, email: string, password: string, name = "") {
@@ -81,7 +81,7 @@ export async function seed(db: Db, admin = { email: DEMO_EMAIL, password: DEMO_P
     for (const [i, [name, description, price, min, photo]] of SERVICES.entries()) {
       const [r] = await q.query<{ id: string }>(
         "insert into services (salon_id, name, description, price_cents, duration_min, photo_url, position) values ($1, $2, $3, $4, $5, $6, $7) returning id",
-        [sid, name, description, price, min, `/photos/${photo}.jpg`, i]);
+        [sid, name, description, price, min, `/photos/${photo}.svg`, i]);
       services.push({ id: r.id, name, price, min });
     }
 
@@ -108,7 +108,7 @@ export async function seed(db: Db, admin = { email: DEMO_EMAIL, password: DEMO_P
     for (const [i, s] of STYLISTS.entries()) {
       const [st] = await q.query<{ id: string }>(
         "insert into stylists (salon_id, name, role, bio, photo_url, position) values ($1, $2, $3, $4, $5, $6) returning id",
-        [sid, s.name, s.role, s.bio, `/photos/${s.photo}.jpg`, i]);
+        [sid, s.name, s.role, s.bio, `/photos/${s.photo}.svg`, i]);
       await insertRows(q, "stylist_services", "stylist_id, service_id, salon_id",
         s.services.map((n) => ({ stylist_id: st.id, service_id: services[n].id, salon_id: sid })));
       await insertRows(q, "working_hours", "stylist_id, salon_id, weekday, is_open, starts, ends, break_start, break_end",

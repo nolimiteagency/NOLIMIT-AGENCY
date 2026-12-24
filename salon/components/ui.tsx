@@ -39,10 +39,10 @@ export function Photo({ src, alt, className, sizes = "100vw", priority, position
   const check = (el: HTMLImageElement | null) => { if (el?.complete && !el.naturalWidth && el.currentSrc) setBroken(src); };
   return (
     <div className={cx("relative overflow-hidden bg-sand", className)}>
-      {src && src !== broken && (src.startsWith("/photos/")
+      {src && src !== broken && (src.startsWith("/photos/") && !src.endsWith(".svg")
         ? <Image src={src} alt={alt} fill sizes={sizes} preload={priority} ref={check} onError={() => setBroken(src)} className="object-cover" style={{ objectPosition: position }} />
-        // Les images importées sont déjà redimensionnées par l'API.
-        : <img src={src} alt={alt} loading="lazy" ref={check} onError={() => setBroken(src)} className="absolute inset-0 size-full object-cover" style={{ objectPosition: position }} />)}
+        // Les images importées sont déjà redimensionnées par l'API ; les SVG n'en ont pas besoin.
+        : <img src={src} alt={alt} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} ref={check} onError={() => setBroken(src)} className="absolute inset-0 size-full object-cover" style={{ objectPosition: position }} />)}
     </div>
   );
 }

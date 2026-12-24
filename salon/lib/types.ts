@@ -1,7 +1,7 @@
 import type { Status } from "./format";
 
 export type Salon = {
-  id: string; name: string; logo_url: string | null; tagline: string; about: string;
+  id: string; name: string; logo_url: string | null; hero_url: string | null; about_url: string | null; tagline: string; about: string;
   address: string; postal_code: string; city: string; phone: string; email: string; instagram: string;
   timezone: string; buffer_min: number; lead_min: number; max_days: number; slot_step: number;
   cancel_hours: number; cancel_policy: string; reminder_hours: number; auto_confirm: boolean;

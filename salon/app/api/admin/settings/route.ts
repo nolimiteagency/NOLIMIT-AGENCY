@@ -3,7 +3,7 @@ import { adminRoute, email, hhmm, imageUrl, required, text } from "@/lib/api";
 
 const int = (min: number, max: number) => z.number({ error: "Nombre invalide." }).int().min(min, `Minimum ${min}.`).max(max, `Maximum ${max}.`);
 const Body = z.object({
-  name: required("Nom du salon", 60), logo_url: imageUrl, tagline: text(160), about: text(1200),
+  name: required("Nom du salon", 60), logo_url: imageUrl, hero_url: imageUrl, about_url: imageUrl, tagline: text(160), about: text(1200),
   address: text(160), postal_code: text(12), city: text(80), phone: text(30), email: z.union([z.literal(""), email]), instagram: text(60),
   buffer_min: int(0, 120), lead_min: int(0, 20160), max_days: int(1, 365), slot_step: z.union([z.literal(5), z.literal(10), z.literal(15), z.literal(20), z.literal(30), z.literal(60)]),
   cancel_hours: int(0, 336), cancel_policy: text(600), reminder_hours: int(1, 168), auto_confirm: z.boolean(),

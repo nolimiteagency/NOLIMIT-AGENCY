@@ -27,7 +27,7 @@ Sans configuration, une base Postgres embarquée est créée dans `.data/` et re
 2. **Variables.** Copiez `.env.example` en `.env.local` et remplissez `DATABASE_URL`, `ADMIN_EMAIL` et `ADMIN_PASSWORD` (12 caractères minimum).
 3. **Tables et premier compte.** Lancez `npm run db:seed -- --vierge` une fois. La commande crée les tables, un salon à personnaliser et votre compte, sans clients, rendez-vous ni avis fictifs (retirez `-- --vierge` pour les garder). Elle refuse de s'exécuter si un salon existe déjà.
 4. **Hébergement.** Importez le dépôt dans Vercel avec `salon` comme « Root Directory ». Ajoutez `DATABASE_URL`, `APP_URL`, `CRON_SECRET` et les variables d'e-mail.
-5. **Contenu.** Dans l'administration, remplacez les textes, photos, prestations, équipe et horaires par les vôtres, puis ajoutez de vrais avis.
+5. **Contenu.** Les illustrations de coiffures sont dessinées par `scripts/illustrations.mjs` ; vos photos les remplacent. Dans l'administration, remplacez les textes, photos, prestations, équipe et horaires par les vôtres, puis ajoutez de vrais avis.
 
 | Variable | Rôle |
 |---|---|
