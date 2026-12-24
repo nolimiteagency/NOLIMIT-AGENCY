@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-black: #000;
+  --color-white: #fff;
+  --color-coal: #2b2c2e;
+  --color-ash: #636466;
+  --color-line: #dcdcda;
+  --color-mist: #f3f3f2;
+  --color-sand: #d8c9b2;
+  --color-sandlight: #efe8dc;
+  --color-ok: #1d4a35;
+  --color-okbg: #d9eadf;
+  --color-wait: #654205;
+  --color-waitbg: #f9e4b4;
+  --color-bad: #8f2a1b;
+  --color-badbg: #f5dcd6;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-display: var(--font-jost), "Futura", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-black font-sans antialiased; }
+  h1, h2, h3 { @apply font-display font-normal; text-wrap: balance; }
+  button, [role="button"], summary, select { cursor: pointer; }
+  :disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  input, select, textarea { font-size: 16px; }
+  dialog { color: inherit; }
+}
+
+/* Signature : le mot est tranché par une ligne de coupe, la moitié basse glisse. */
+.cut { position: relative; display: inline-block; white-space: nowrap; }
+.cut > span { display: block; }
+.cut > span:first-child { clip-path: inset(-20% -10% 45% -10%); transform: translateX(-0.035em); animation: cut-top 0.9s var(--ease-out) 0.25s backwards; }
+.cut > span:last-child { position: absolute; inset: 0; clip-path: inset(56.5% -10% -30% -10%); transform: translateX(0.05em); animation: cut-low 0.9s var(--ease-out) 0.25s backwards; }
+@keyframes cut-top { from { transform: none; } }
+@keyframes cut-low { from { transform: none; } }
+
+/* Zones non travaillées et créneaux bloqués du calendrier */
+.hatch { background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgb(0 0 0 / 0.055) 6px 7px); }
+.hatch-dark { background: #2b2c2e repeating-linear-gradient(135deg, transparent 0 7px, rgb(255 255 255 / 0.09) 7px 8px); }
+
+dialog.sheet { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(30rem, 100vw); max-width: none; }
+dialog.sheet[open] { animation: sheet 0.28s var(--ease-out); }
+dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+@keyframes sheet { from { transform: translateX(3rem); opacity: 0; } }
+.appear { animation: appear 0.25s var(--ease-out); }
+@keyframes appear { from { opacity: 0; transform: translateY(6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
